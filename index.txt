@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alura Fashion | Gen-Z Streetwear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #ff00cc, #3333ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .product-card:hover .product-action {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .cart-sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+        .category-pill.active {
+            background-color: black;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                <span class="text-white font-bold text-xl">A</span>
+            </div>
+            <h1 class="text-2xl font-extrabold tracking-tighter uppercase">Alura<span class="gradient-text">Fashion</span></h1>
+        </div>
+        
+        <div class="hidden md:flex gap-8 font-medium">
+            <a href="#home" class="hover:text-pink-600 transition">Beranda</a>
+            <a href="#shop" class="hover:text-pink-600 transition">Belanja</a>
+            <a href="#trending" class="hover:text-pink-600 transition">Tren</a>
+            <a href="#about" class="hover:text-pink-600 transition">Tentang</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <button class="p-2 hover:bg-gray-100 rounded-full transition relative" onclick="toggleCart()">
+                <i data-lucide="shopping-bag"></i>
+                <span id="cart-count" class="absolute top-0 right-0 bg-pink-600 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+            </button>
+            <button class="md:hidden p-2">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-16 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <span class="px-4 py-2 bg-pink-100 text-pink-600 rounded-full text-sm font-bold uppercase tracking-widest">Koleksi 2024 ✨</span>
+                <h2 class="text-6xl md:text-8xl font-extrabold leading-tight tracking-tighter">
+                    PAKAI <br/> 
+                    <span class="gradient-text underline">KEPERCAYAAN</span> <br/>
+                    DIRIMU.
+                </h2>
+                <p class="text-gray-500 text-lg max-w-md">
+                    Ekspresikan dirimu dengan koleksi streetwear eksklusif Alura. Dibuat untuk mereka yang berani tampil beda.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#shop" class="bg-black text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition active:scale-95">Belanja Sekarang</a>
+                    <button class="border-2 border-black px-8 py-4 rounded-full font-bold hover:bg-black hover:text-white transition">Lihat Lookbook</button>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="w-full h-[500px] bg-gray-200 rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=800" alt="Model Alura" class="w-full h-full object-cover">
+                </div>
+                <!-- Floating elements -->
+                <div class="absolute -bottom-6 -left-6 glass p-6 rounded-2xl shadow-xl animate-bounce">
+                    <p class="text-xs text-gray-400 font-bold uppercase">Stok Terbatas</p>
+                    <p class="font-bold">Retro Hoodie 🔥</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Section -->
+    <section id="trending" class="bg-black text-white py-20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-4xl font-extrabold mb-4 uppercase tracking-tighter">Paling Dicari Minggu Ini</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
+                <div class="p-4 bg-zinc-900 rounded-2xl hover:bg-zinc-800 transition cursor-pointer">
+                    <p class="text-4xl font-bold mb-2">#Y2K</p>
+                    <p class="text-gray-400">Gaya Milenial</p>
+                </div>
+                <div class="p-4 bg-zinc-900 rounded-2xl hover:bg-zinc-800 transition cursor-pointer">
+                    <p class="text-4xl font-bold mb-2">#Cyber</p>
+                    <p class="text-gray-400">Masa Depan</p>
+                </div>
+                <div class="p-4 bg-zinc-900 rounded-2xl hover:bg-zinc-800 transition cursor-pointer">
+                    <p class="text-4xl font-bold mb-2">#Core</p>
+                    <p class="text-gray-400">Estetika Murni</p>
+                </div>
+                <div class="p-4 bg-zinc-900 rounded-2xl hover:bg-zinc-800 transition cursor-pointer">
+                    <p class="text-4xl font-bold mb-2">#Retro</p>
+                    <p class="text-gray-400">90-an Kembali</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div>
+                <h3 class="text-4xl font-extrabold tracking-tighter uppercase mb-2">Pilih Gayamu</h3>
+                <div class="flex gap-4 overflow-x-auto pb-2 no-scrollbar">
+                    <button class="category-pill active whitespace-nowrap px-6 py-2 rounded-full border border-black font-bold">Semua</button>
+                    <button class="category-pill whitespace-nowrap px-6 py-2 rounded-full border border-black font-bold">Atasan</button>
+                    <button class="category-pill whitespace-nowrap px-6 py-2 rounded-full border border-black font-bold">Bawahan</button>
+                    <button class="category-pill whitespace-nowrap px-6 py-2 rounded-full border border-black font-bold">Aksesoris</button>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-gray-500 font-medium">
+                <span>Filter</span>
+                <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+            </div>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Product items will be injected by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about" class="bg-white border-t border-gray-100 py-16 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2 space-y-6">
+                <h4 class="text-2xl font-extrabold tracking-tighter uppercase">Alura<span class="gradient-text">Fashion</span></h4>
+                <p class="text-gray-500 max-w-sm">Mendefinisikan ulang fashion untuk generasi yang berani. Dibuat dengan cinta di Jakarta.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="p-3 bg-gray-100 rounded-full hover:bg-pink-100 transition"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="p-3 bg-gray-100 rounded-full hover:bg-blue-100 transition"><i data-lucide="twitter"></i></a>
+                    <a href="#" class="p-3 bg-gray-100 rounded-full hover:bg-black hover:text-white transition"><i data-lucide="github"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-bold mb-4 uppercase tracking-widest text-sm">Bantuan</h5>
+                <ul class="space-y-2 text-gray-500">
+                    <li><a href="#" class="hover:text-black">Lacak Pesanan</a></li>
+                    <li><a href="#" class="hover:text-black">Kebijakan Pengembalian</a></li>
+                    <li><a href="#" class="hover:text-black">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-4 uppercase tracking-widest text-sm">Update Alura</h5>
+                <div class="flex gap-2">
+                    <input type="email" placeholder="Email kamu" class="bg-gray-100 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-pink-500">
+                    <button class="bg-black text-white p-2 rounded-lg"><i data-lucide="send"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-gray-50 text-center text-gray-400 text-sm">
+            &copy; 2024 Alura Fashion. Semua Hak Dilindungi.
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-[60] opacity-0 pointer-events-none transition-opacity duration-300" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-[70] shadow-2xl cart-sidebar translate-x-full flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center">
+            <h3 class="text-2xl font-bold uppercase tracking-tight">Keranjang Kamu</h3>
+            <button onclick="toggleCart()" class="p-2 hover:bg-gray-100 rounded-full">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6">
+            <!-- Empty cart message -->
+            <div class="h-full flex flex-col items-center justify-center text-gray-400">
+                <i data-lucide="shopping-cart" class="w-16 h-16 mb-4 opacity-20"></i>
+                <p>Keranjangmu masih kosong nih.</p>
+            </div>
+        </div>
+        <div class="p-6 border-t bg-gray-50 space-y-4">
+            <div class="flex justify-between font-bold text-xl">
+                <span>Total</span>
+                <span id="cart-total">Rp 0</span>
+            </div>
+            <button class="w-full bg-black text-white py-4 rounded-xl font-bold hover:bg-zinc-800 transition active:scale-95">Checkout Sekarang</button>
+            <p class="text-xs text-center text-gray-400 italic">Pengiriman gratis untuk pembelian di atas Rp 500k!</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 glass px-6 py-3 rounded-full shadow-2xl z-[100] opacity-0 transition-opacity pointer-events-none">
+        <p id="toast-msg" class="font-bold flex items-center gap-2"></p>
+    </div>
+
+    <script>
+        // Data Produk
+        const products = [
+            {
+                id: 1,
+                name: "Neon Cyber Hoodie",
+                price: 499000,
+                category: "Atasan",
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=400",
+                badge: "Terlaris"
+            },
+            {
+                id: 2,
+                name: "Oversized Denim Jacket",
+                price: 749000,
+                category: "Atasan",
+                image: "https://images.unsplash.com/photo-1576871333019-220ef3c68a5a?auto=format&fit=crop&q=80&w=400",
+                badge: "Baru"
+            },
+            {
+                id: 3,
+                name: "Cargo Pants Slate",
+                price: 450000,
+                category: "Bawahan",
+                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&q=80&w=400",
+                badge: null
+            },
+            {
+                id: 4,
+                name: "Alura Bucket Hat",
+                price: 185000,
+                category: "Aksesoris",
+                image: "https://images.unsplash.com/photo-1576871333019-220ef3c68a5a?auto=format&fit=crop&q=80&w=400",
+                badge: "Hot"
+            },
+            {
+                id: 5,
+                name: "Retro Graphic Tee",
+                price: 249000,
+                category: "Atasan",
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=400",
+                badge: null
+            },
+            {
+                id: 6,
+                name: "Parachute Joggers",
+                price: 399000,
+                category: "Bawahan",
+                image: "https://images.unsplash.com/photo-1584865288642-42078afe6942?auto=format&fit=crop&q=80&w=400",
+                badge: null
+            },
+            {
+                id: 7,
+                name: "Street Messenger Bag",
+                price: 320000,
+                category: "Aksesoris",
+                image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&q=80&w=400",
+                badge: "Baru"
+            },
+            {
+                id: 8,
+                name: "Minimalist Utility Vest",
+                price: 599000,
+                category: "Atasan",
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=400",
+                badge: null
+            }
+        ];
+
+        let cart = [];
+
+        // Inisialisasi Lucide Icons
+        lucide.createIcons();
+
+        // Render Produk
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="product-card group relative bg-white rounded-3xl overflow-hidden hover:shadow-2xl transition duration-500">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        ${p.badge ? `<span class="absolute top-4 left-4 bg-black text-white px-3 py-1 rounded-full text-xs font-bold uppercase">${p.badge}</span>` : ''}
+                        
+                        <div class="product-action absolute bottom-4 inset-x-4 opacity-0 transform translate-y-4 transition duration-300">
+                            <button onclick="addToCart(${p.id})" class="w-full bg-white/90 backdrop-blur text-black py-3 rounded-xl font-bold shadow-lg hover:bg-black hover:text-white transition flex items-center justify-center gap-2">
+                                <i data-lucide="shopping-cart" class="w-4 h-4"></i> Tambah Keranjang
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-xs text-gray-400 uppercase font-bold tracking-widest mb-1">${p.category}</p>
+                        <h4 class="font-bold text-lg mb-2">${p.name}</h4>
+                        <p class="font-extrabold text-pink-600">Rp ${p.price.toLocaleString('id-ID')}</p>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Fungsi Keranjang
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            sidebar.classList.toggle('translate-x-full');
+            overlay.classList.toggle('opacity-0');
+            overlay.classList.toggle('pointer-events-none');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast(`🚀 ${product.name} masuk keranjang!`);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+
+            const totalCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+            cartCount.innerText = totalCount;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-gray-400">
+                        <i data-lucide="shopping-cart" class="w-16 h-16 mb-4 opacity-20"></i>
+                        <p>Keranjangmu masih kosong nih.</p>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 items-center">
+                        <div class="w-20 h-20 bg-gray-100 rounded-xl overflow-hidden shrink-0">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h5 class="font-bold text-sm">${item.name}</h5>
+                            <p class="text-xs text-gray-400">${item.quantity} x Rp ${item.price.toLocaleString('id-ID')}</p>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-gray-300 hover:text-red-500 transition">
+                            <i data-lucide="trash-2" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            const total = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+            cartTotal.innerText = `Rp ${total.toLocaleString('id-ID')}`;
+            
+            lucide.createIcons();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.innerText = msg;
+            toast.classList.remove('opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 3000);
+        }
+
+        // Filter Category Behavior
+        document.querySelectorAll('.category-pill').forEach(pill => {
+            pill.addEventListener('click', function() {
+                document.querySelector('.category-pill.active').classList.remove('active');
+                this.classList.add('active');
+                
+                // Animasi sederhana saat filter
+                const grid = document.getElementById('product-grid');
+                grid.style.opacity = 0;
+                setTimeout(() => {
+                    grid.style.opacity = 1;
+                }, 300);
+            });
+        });
+
+        // Initialize
+        window.onload = () => {
+            renderProducts();
+        };
+
+        // Scroll Animation Header
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2', 'shadow-lg');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.remove('py-2', 'shadow-lg');
+                nav.classList.add('py-4');
+            }
+        });
+    </script>
+</body>
+</html>
